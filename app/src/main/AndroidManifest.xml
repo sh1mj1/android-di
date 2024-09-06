@@ -16,6 +16,9 @@
         android:theme="@style/Theme.Shopping"
         tools:targetApi="33">
         <activity
+            android:name=".ui.order.OrderActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.cart.CartActivity"
             android:exported="false" />
         <activity

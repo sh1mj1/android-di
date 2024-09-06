@@ -10,7 +10,7 @@ import woowacourse.shopping.data.CartRepository
 import woowacourse.shopping.data.FakeCartRepository
 import woowacourse.shopping.getOrAwaitValue
 
-class CartViewModelTest {
+class OrderViewModelTest {
     @get:Rule
     var instantTaskExecutorRule = InstantTaskExecutorRule()
 

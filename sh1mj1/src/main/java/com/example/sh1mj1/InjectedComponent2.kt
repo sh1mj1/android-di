@@ -8,7 +8,7 @@ sealed class InjectedComponent2 {
     abstract val injectedClass: KClass<*>
     abstract val instance: Any?
 
-    class InjectedSingletonComponent2(
+    data class InjectedSingletonComponent2(
         override val injectedClass: KClass<*>,
         override val instance: Any?,
     ) : InjectedComponent2() {

@@ -1,9 +1,7 @@
 package com.example.sh1mj1
 
-import com.google.common.truth.Truth.assertThat
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
-import io.kotest.matchers.types.shouldBeSameInstanceAs
 import org.junit.Test
 
 @Target(AnnotationTarget.CLASS)

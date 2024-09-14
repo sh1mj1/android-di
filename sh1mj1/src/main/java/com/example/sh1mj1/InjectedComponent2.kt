@@ -12,10 +12,9 @@ sealed class InjectedComponent2 {
         override val injectedClass: KClass<*>,
         override val instance: Any?,
     ) : InjectedComponent2() {
-        // private var로 qual을 선언
-        private var _qual: Annotation? = null
-        val qual: Annotation?
-            get() = _qual
+        private var _qualifier: Annotation? = null
+        val qualifier: Annotation?
+            get() = _qualifier
 
         init {
             instance?.let { inst ->
@@ -23,7 +22,7 @@ sealed class InjectedComponent2 {
                 instanceClass.annotations.find {
                     it.annotationClass.hasAnnotation<Qualifier2>()
                 }?.let {
-                    _qual = it
+                    _qualifier = it
                 }
             }
         }

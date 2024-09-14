@@ -59,7 +59,7 @@ class DefaultInjectedSingletonContainer2Test {
         container.add(bike)
 
         // then
-        val actual = container.find(Vehicle::class, FooQualifier1())
+        val actual = container.find(Vehicle::class, CarVehicle())
         actual.shouldBeInstanceOf<Car>()
     }
 }

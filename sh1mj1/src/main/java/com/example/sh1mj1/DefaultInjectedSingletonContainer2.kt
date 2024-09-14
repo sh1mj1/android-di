@@ -16,7 +16,7 @@ class DefaultInjectedSingletonContainer2 private constructor() {
     ): Any? {
         require(
             components.filter {
-                clazz.isSuperclassOf(it.injectedClass) && it.qual == qualifier
+                clazz.isSuperclassOf(it.injectedClass) && it.qualifier == qualifier
             }.size <= 1,
         ) { "There are multiple components for $clazz" }
 

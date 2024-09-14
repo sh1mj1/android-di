@@ -5,3 +5,7 @@ annotation class Inject
 
 @Retention(AnnotationRetention.RUNTIME)
 annotation class Qualifier(val value: String)
+
+@Target(AnnotationTarget.CLASS, AnnotationTarget.CONSTRUCTOR)
+@Retention(AnnotationRetention.RUNTIME)
+annotation class Qualifier2

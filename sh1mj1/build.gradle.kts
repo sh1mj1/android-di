@@ -10,4 +10,6 @@ java {
 
 dependencies {
     implementation("org.jetbrains.kotlin:kotlin-reflect:1.8.0")
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("com.google.truth:truth:1.1.3")
 }

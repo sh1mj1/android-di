@@ -34,10 +34,21 @@ class GasolineEngine : Engine
 class ElectricEngine : Engine
 
 @CarVehicle
-class CarWithEngine : Vehicle {
+class GasolineCar : Vehicle {
     @Inject2
     @Gasoline
-    lateinit var engine: Engine
+    private lateinit var engine: Engine
+}
+
+@CarVehicle
+class HybridCar : Vehicle {
+    @Inject2
+    @Gasoline
+    lateinit var mainEngine: Engine
+
+    @Inject2
+    @Electric
+    lateinit var subEngine: Engine
 }
 
 @BikeVehicle

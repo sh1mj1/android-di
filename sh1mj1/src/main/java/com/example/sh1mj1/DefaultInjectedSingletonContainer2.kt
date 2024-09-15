@@ -14,6 +14,10 @@ class DefaultInjectedSingletonContainer2 private constructor() {
         components.add(component)
     }
 
+    fun add(vararg components: InjectedComponent2.InjectedSingletonComponent2) {
+        this.components.addAll(components)
+    }
+
     fun find(
         clazz: KClass<*>,
         qualifier: Annotation? = null,
@@ -58,9 +62,6 @@ class DefaultInjectedSingletonContainer2 private constructor() {
             val qualifier = kCallable.annotations.find { it != Inject2() }!!
             println("qualfier $qualifier").also { println() }
 
-//            val target = find(clazz, qualifier)
-//            println("target: $target").also { println() }
-
             val found =
                 find(
                     kCallable.returnType.classifier as KClass<*>,
@@ -69,8 +70,8 @@ class DefaultInjectedSingletonContainer2 private constructor() {
             println("found: $found").also { println() }
 
             kCallable.isAccessible = true
+
             // found 를 set 해줄 것.
-            // 필드가 KMutableProperty일 경우, setter를 사용하여 주입
             if (kCallable is KMutableProperty<*>) {
                 println("kCallable $kCallable")
                 kCallable.setter.call(target, found)

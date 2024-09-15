@@ -104,9 +104,11 @@ class DefaultInjectedSingletonContainer2Test {
     @Test
     fun `하이브리드 차에 메인 엔지에 가솔린, 서브 엔진에 전기 엔진 주입`() {
         // given
-        singletonComponent2<Engine>(GasolineEngine()).let(container::add)
-        singletonComponent2<Engine>(ElectricEngine()).let(container::add)
-        singletonComponent2<Vehicle>(HybridCar()).let(container::add)
+        container.add(
+            singletonComponent2<Engine>(ElectricEngine()),
+            singletonComponent2<Engine>(GasolineEngine()),
+            singletonComponent2<Vehicle>(HybridCar()),
+        )
 
         // when
         container.inject(
@@ -125,26 +127,36 @@ class DefaultInjectedSingletonContainer2Test {
         actual.subEngine.shouldBeInstanceOf<ElectricEngine>()
     }
 
-//    @Test
-//    fun `재귀`() {
-//        // given
-//        val gasolineEngine = singletonComponent2<Engine>(GasolineEngine())
-//        val electricEngine = singletonComponent2<Engine>(ElectricEngine())
-//
-//        val gasolineCar = singletonComponent2<Vehicle>(CarWithEngine())
-//
-//        // when
-//        container.add(gasolineEngine)
-//        container.add(electricEngine)
-//        container.add(gasolineCar)
-//
-//        // then
-//        val actual =
-//            container.find(
-//                clazz = Vehicle::class,
-//                qualifier = CarVehicle(),
-//            )
-//        actual.shouldBeInstanceOf<CarWithEngine>()
-//        (actual as CarWithEngine).engine.shouldBeInstanceOf<GasolineEngine>()
-//    }
+    @Test
+    fun `차고에 하이브리드 차를 주입하고 그 차의 메인 엔진에 가솔린, 서브 엔진에 전기 엔진을 주입한다`() {
+        // given
+        container.add(
+            singletonComponent2<Garage>(Garage()),
+            singletonComponent2<Vehicle>(HybridCar()),
+            singletonComponent2<Engine>(ElectricEngine()),
+            singletonComponent2<Engine>(GasolineEngine()),
+        )
+
+        // when
+        container.inject(
+            clazz = Garage::class,
+            qualifier = MyGarage(),
+        )
+
+        container.inject(
+            clazz = Vehicle::class,
+            qualifier = CarVehicle(),
+        )
+
+        // then
+        val garage =
+            container.find(
+                clazz = Garage::class,
+                qualifier = MyGarage(),
+            ) as Garage
+
+        garage.vehicle.shouldBeInstanceOf<HybridCar>()
+        (garage.vehicle as HybridCar).mainEngine.shouldBeInstanceOf<GasolineEngine>()
+        (garage.vehicle as HybridCar).subEngine.shouldBeInstanceOf<ElectricEngine>()
+    }
 }

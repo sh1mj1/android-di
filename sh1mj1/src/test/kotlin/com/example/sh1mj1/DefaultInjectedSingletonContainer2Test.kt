@@ -22,7 +22,7 @@ class DefaultInjectedSingletonContainer2Test {
     @Test
     fun `컨테이너에 단 하나의 컴포넌트 Plane 이 있을 때`() {
         // given
-        val plane = InjectedComponent2.InjectedSingletonComponent2(Vehicle::class, Plane())
+        val plane = singletonComponent2<Vehicle>(Plane())
 
         // when
         container.add(plane)
@@ -35,8 +35,8 @@ class DefaultInjectedSingletonContainer2Test {
     @Test
     fun `컨테이너에 동일한 인터페이스인 컴포넌트가 여러 개이고, qualifier 가 같은 것들이 존재한다면 예외를 던진다`() {
         // given
-        val plane = InjectedComponent2.InjectedSingletonComponent2(Vehicle::class, Plane())
-        val ship = InjectedComponent2.InjectedSingletonComponent2(Vehicle::class, Ship())
+        val plane = singletonComponent2<Vehicle>(Plane())
+        val ship = singletonComponent2<Vehicle>(Ship())
 
         // when
         container.add(plane)
@@ -51,8 +51,8 @@ class DefaultInjectedSingletonContainer2Test {
     @Test
     fun `컨테이너에 동일한 인터페이스인 컴포넌트가 여러 개이고, qualifier 가 모두 다르다면 정상적으로 탐색한다`() {
         // given
-        val car = InjectedComponent2.InjectedSingletonComponent2(Vehicle::class, Car())
-        val bike = InjectedComponent2.InjectedSingletonComponent2(Vehicle::class, Bike())
+        val car = singletonComponent2<Vehicle>(Car())
+        val bike = singletonComponent2<Vehicle>(Bike())
 
         // when
         container.add(car)

@@ -1,8 +1,12 @@
 package com.example.sh1mj1
 
 import com.example.sh1mj1.InjectedComponent2.InjectedSingletonComponent2
+import kotlin.reflect.KCallable
 import kotlin.reflect.KClass
+import kotlin.reflect.KParameter
 import kotlin.reflect.full.hasAnnotation
+import kotlin.reflect.full.memberProperties
+import kotlin.reflect.full.primaryConstructor
 
 sealed class InjectedComponent2 {
     abstract val injectedClass: KClass<*>
@@ -18,13 +22,29 @@ sealed class InjectedComponent2 {
 
         init {
             instance?.let { inst ->
-                val instanceClass = inst::class // instance의 실제 클래스
-                instanceClass.annotations.find {
-                    it.annotationClass.hasAnnotation<Qualifier2>()
-                }?.let {
-                    _qualifier = it
-                }
+                setQualifier(inst)
             }
+        }
+
+        fun injectableFields(): Collection<KCallable<*>> =
+            instance!!::class.memberProperties.filter { kProperty ->
+                kProperty.isLateinit && kProperty.hasAnnotation<Inject2>()
+            }
+
+        fun injectableConstructorParameters(): List<KParameter> {
+            val constructor =
+                instance!!::class.primaryConstructor ?: throw
+                    IllegalArgumentException("$instance must have primary constructor: ${instance::class.simpleName}")
+            return constructor.parameters.filter { kParameter ->
+                kParameter.hasAnnotation<Inject2>()
+            }
+        }
+
+        fun setQualifier(instance: Any) {
+            val instanceClass = instance::class
+            instanceClass.annotations
+                .find { it.annotationClass.hasAnnotation<Qualifier2>() }
+                ?.let { _qualifier = it }
         }
     }
 }

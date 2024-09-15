@@ -7,19 +7,16 @@ annotation class CarVehicle
 @Qualifier2
 annotation class BikeVehicle
 
-// Vehicle 인터페이스 정의
+@Qualifier2
+annotation class Gasoline
+
+@Qualifier2
+annotation class Electric
+
 interface Vehicle
 
-interface Engine
-
-class GasolineEngine : Engine
-
-class ElectricEngine : Engine
-
 @CarVehicle
-class Car(
-    val engine: Engine = GasolineEngine(),
-) : Vehicle
+class Car : Vehicle
 
 @BikeVehicle
 class Bike : Vehicle
@@ -27,3 +24,29 @@ class Bike : Vehicle
 class Plane : Vehicle
 
 class Ship : Vehicle
+
+interface Engine
+
+@Gasoline
+class GasolineEngine : Engine
+
+@Electric
+class ElectricEngine : Engine
+
+@CarVehicle
+class CarWithEngine : Vehicle {
+    @Inject2
+    @Gasoline
+    lateinit var engine: Engine
+}
+
+@BikeVehicle
+class BikeWithEngine : Vehicle {
+    @Electric
+    private lateinit var engine: Engine
+}
+
+class Client {
+    @CarVehicle
+    lateinit var vehicle: Vehicle // 여기에는 CarWithEngine(gasolinEngine) 이 주입되어야 하는 상황
+}

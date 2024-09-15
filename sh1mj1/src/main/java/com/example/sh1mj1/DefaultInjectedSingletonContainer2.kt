@@ -21,7 +21,7 @@ class DefaultInjectedSingletonContainer2 private constructor() {
         ) { "There are multiple components for $clazz" }
 
         return components.find {
-            clazz.isSuperclassOf(it.injectedClass)
+            clazz.isSuperclassOf(it.injectedClass) && it.qualifier == qualifier
         }?.instance
     }
 

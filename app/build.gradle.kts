@@ -69,6 +69,11 @@ dependencies {
     androidTestImplementation("com.google.truth:truth:1.1.3")
     // Reflection
     implementation("org.jetbrains.kotlin:kotlin-reflect:1.9.23")
+
+    implementation("org.reflections:reflections:0.10.2")
+    // SLF4J
+    implementation("org.slf4j:slf4j-simple:1.7.32")
+
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")

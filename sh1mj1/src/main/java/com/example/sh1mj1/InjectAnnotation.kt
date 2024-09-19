@@ -12,3 +12,9 @@ annotation class Qualifier(val value: String)
 @Target(AnnotationTarget.CLASS, AnnotationTarget.CONSTRUCTOR)
 @Retention(AnnotationRetention.RUNTIME)
 annotation class Qualifier2
+
+@Qualifier2
+annotation class DiModule
+
+@Retention(AnnotationRetention.RUNTIME)
+annotation class Provide

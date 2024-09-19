@@ -8,7 +8,7 @@ import kotlin.reflect.full.isSuperclassOf
 import kotlin.reflect.jvm.isAccessible
 
 class DefaultInjectedSingletonContainer2 private constructor() {
-    private val components: MutableList<InjectedComponent2.InjectedSingletonComponent2> = mutableListOf()
+    val components: MutableList<InjectedComponent2.InjectedSingletonComponent2> = mutableListOf()
 
     fun add(component: InjectedComponent2.InjectedSingletonComponent2) {
         components.add(component)

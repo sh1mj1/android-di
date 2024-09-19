@@ -11,20 +11,22 @@ import kotlin.reflect.full.primaryConstructor
 sealed class InjectedComponent2 {
     abstract val injectedClass: KClass<*>
     abstract val instance: Any?
+    abstract val qualifier: Annotation?
 
     data class InjectedSingletonComponent2(
         override val injectedClass: KClass<*>,
         override val instance: Any?,
+        override val qualifier: Annotation?,
     ) : InjectedComponent2() {
-        private var _qualifier: Annotation? = null
-        val qualifier: Annotation?
-            get() = _qualifier
+//        private var _qualifier: Annotation? = null
+//        val qualifier: Annotation?
+//            get() = _qualifier
 
-        init {
-            instance?.let { inst ->
-                setQualifier(inst)
-            }
-        }
+//        init {
+//            instance?.let { inst ->
+//                setQualifier(inst)
+//            }
+//        }
 
         fun injectableFields(): Collection<KCallable<*>> =
             instance!!::class.memberProperties.filter { kProperty ->
@@ -40,12 +42,12 @@ sealed class InjectedComponent2 {
             }
         }
 
-        fun setQualifier(instance: Any) {
-            val instanceClass = instance::class
-            instanceClass.annotations
-                .find { it.annotationClass.hasAnnotation<Qualifier2>() }
-                ?.let { _qualifier = it }
-        }
+//        fun setQualifier(instance: Any) {
+//            val instanceClass = instance::class
+//            instanceClass.annotations
+//                .find { it.annotationClass.hasAnnotation<Qualifier2>() }
+//                ?.let { _qualifier = it }
+//        }
     }
 }
 
@@ -53,4 +55,5 @@ inline fun <reified T> singletonComponent2(instance: T): InjectedSingletonCompon
     InjectedSingletonComponent2(
         injectedClass = T::class,
         instance = instance,
+        qualifier = null,
     )

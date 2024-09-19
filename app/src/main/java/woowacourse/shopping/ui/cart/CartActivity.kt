@@ -5,12 +5,12 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import woowacourse.shopping.R
 import woowacourse.shopping.databinding.ActivityCartBinding
-import woowacourse.shopping.injectedSh1mj1ViewModel
+import woowacourse.shopping.injectedSh1mj1ViewModel2
 
 class CartActivity : AppCompatActivity() {
     private val binding by lazy { ActivityCartBinding.inflate(layoutInflater) }
 
-    private val viewModel by injectedSh1mj1ViewModel<CartViewModel>()
+    private val viewModel by injectedSh1mj1ViewModel2<CartViewModel>()
 
     private lateinit var dateFormatter: DateFormatter
 

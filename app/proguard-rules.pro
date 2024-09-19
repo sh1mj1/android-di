@@ -19,3 +19,10 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# sh1mj1 모듈의 @DiModule 애노테이션 보호
+-keep @interface com.example.sh1mj1.DiModule
+-keep class * {
+    @com.example.sh1mj1.DiModule *;
+}
+-keep class woowacourse.shopping.** { *; }

@@ -5,7 +5,6 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.sh1mj1.Inject
-import com.example.sh1mj1.Qualifier
 import kotlinx.coroutines.launch
 import woowacourse.shopping.data.CartRepository
 import woowacourse.shopping.data.ProductRepository
@@ -13,11 +12,9 @@ import woowacourse.shopping.model.Product
 
 class MainViewModel(
     @Inject
-    @Qualifier("InMemory")
     private val productRepository: ProductRepository,
 ) : ViewModel() {
     @Inject
-    @Qualifier("RoomDao")
     lateinit var cartRepository: CartRepository
 
     private val _products: MutableLiveData<List<Product>> = MutableLiveData(emptyList())

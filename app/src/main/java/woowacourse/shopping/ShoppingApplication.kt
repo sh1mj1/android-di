@@ -2,25 +2,12 @@ package woowacourse.shopping
 
 import android.app.Application
 import android.content.Context
-import com.example.sh1mj1.AppContainer
 import com.example.sh1mj1.DefaultInjectedSingletonContainer2
 import com.example.sh1mj1.DiModule
 import com.example.sh1mj1.InjectedComponent2
 import com.example.sh1mj1.Provide
-import com.example.sh1mj1.Qualifier
 import com.example.sh1mj1.Qualifier2
-import com.example.sh1mj1.find
-import com.example.sh1mj1.singletonComponent
-import org.reflections.Reflections
-import org.reflections.scanners.Scanners
-import org.reflections.util.ConfigurationBuilder
-import woowacourse.shopping.data.CartDao
-import woowacourse.shopping.data.CartProductDao
-import woowacourse.shopping.data.CartRepository
-import woowacourse.shopping.data.DefaultCartRepository
-import woowacourse.shopping.data.InMemoryCartRepository
-import woowacourse.shopping.data.InMemoryProductRepository
-import woowacourse.shopping.data.ProductRepository
+import io.github.classgraph.ClassGraph
 import kotlin.reflect.KClass
 import kotlin.reflect.KParameter
 import kotlin.reflect.full.createInstance
@@ -28,46 +15,64 @@ import kotlin.reflect.full.hasAnnotation
 import kotlin.reflect.full.memberFunctions
 import kotlin.reflect.jvm.isAccessible
 
-class ShoppingApplication : Application() {
-    lateinit var container: AppContainer
+class ShoppingApplication : Sh1mj1Application() {
+//    lateinit var container: AppContainer
 
     override fun onCreate() {
         super.onCreate()
-        container = DefaultAppContainer()
-
-        container.add(
-            singletonComponent<CartDao>(CartProductDao.instance(this), Qualifier("RoomDao")),
-        )
-
-        container.add(
-            singletonComponent<ProductRepository>(InMemoryProductRepository(), Qualifier("InMemory")),
-            singletonComponent<CartRepository>(InMemoryCartRepository(), Qualifier("InMemory")),
-            singletonComponent<CartRepository>(
-                DefaultCartRepository(
-                    container.find<CartDao>(Qualifier("RoomDao")),
-                ),
-                Qualifier("RoomDao"),
-            ),
-        )
     }
+//    override fun onCreate() {
+//        super.onCreate()
+//        container = DefaultAppContainer()
+//
+//        container.add(
+//            singletonComponent<CartDao>(CartProductDao.instance(this), Qualifier("RoomDao")),
+//        )
+//
+//        container.add(
+//            singletonComponent<ProductRepository>(InMemoryProductRepository(), Qualifier("InMemory")),
+//            singletonComponent<CartRepository>(InMemoryCartRepository(), Qualifier("InMemory")),
+//            singletonComponent<CartRepository>(
+//                DefaultCartRepository(
+//                    container.find<CartDao>(Qualifier("RoomDao")),
+//                ),
+//                Qualifier("RoomDao"),
+//            ),
+//        )
+//    }
 }
 
-class Sh1mj1Application : Application() {
-    private val container = DefaultInjectedSingletonContainer2.INSTANCE
+open class Sh1mj1Application : Application() {
+    open val container2 = DefaultInjectedSingletonContainer2.INSTANCE
 
     override fun onCreate() {
         println("ShoppingApplication onCreate")
         super.onCreate()
 
         // 이 프로젝트에서 @DiModule 이라는 애노테이션이 붙은 클래스들을 모두 찾는다
-        val reflections =
-            Reflections(
-                ConfigurationBuilder()
-                    .forPackages("woowacourse.shopping")
-                    .addScanners(Scanners.TypesAnnotated),
-            )
+//        val reflections =
+//            Reflections(
+//                ConfigurationBuilder()
+//                    .forPackages("woowacourse.shopping")
+//                    .addScanners(Scanners.TypesAnnotated),
+//            )
 
-        val typesAnnotatedWith = reflections.getTypesAnnotatedWith(DiModule::class.java).map { it.kotlin }
+        val scanResult =
+            ClassGraph()
+                .verbose() // If you want to enable logging to stderr
+                .enableAllInfo()
+                .acceptPackages("woowacourse.shopping")
+                .scan()
+//        val typesAnnotatedWith = reflections.getTypesAnnotatedWith(DiModule::class.java).map { it.kotlin }
+//        val classes = scanResult.getClassesWithAnnotation(DiModule::class.java)
+
+        // Find all classes annotated with @DiModule
+        val typesAnnotatedWith =
+            scanResult
+                .getClassesWithAnnotation(DiModule::class.java)
+                .map { it.loadClass().kotlin } // Map the result to Kotlin KClass
+
+        println("typesAnnotatedWith = $typesAnnotatedWith")
 
         typesAnnotatedWith.map { clazz ->
             // clazz 에 있는 함수들을 통해 DefaultInjectedSingletonContainer 에 넣기
@@ -106,14 +111,12 @@ class Sh1mj1Application : Application() {
                         instance = instance,
                         qualifier = qualifier,
                     )
-                container.add(component)
+                container2.add(component)
             }
-            container.components.forEach {
+            container2.components.forEach {
                 println("added component = $it")
             }
         }
-
-        println("typesAnnotatedWith = $typesAnnotatedWith")
     }
 
     private fun getOrCreateParameterInstance(param: KParameter): Any? {
@@ -122,7 +125,7 @@ class Sh1mj1Application : Application() {
             Context::class -> applicationContext // Context는 applicationContext 주입
             else -> {
                 // 컨테이너에서 인스턴스 찾기
-                val foundInstance = container.find(param.type.classifier as KClass<*>)
+                val foundInstance = container2.find(param.type.classifier as KClass<*>)
                 if (foundInstance != null) {
                     foundInstance
                 } else {
@@ -137,7 +140,7 @@ class Sh1mj1Application : Application() {
                             instance = newInstance,
                             qualifier = qualifier,
                         )
-                    container.add(component)
+                    container2.add(component)
                     newInstance
                 }
             }

@@ -30,7 +30,9 @@ class DefaultInjectedSingletonContainer2 private constructor() {
 
         return components.find {
             clazz.isSuperclassOf(it.injectedClass) && it.qualifier == qualifier
-        }?.instance
+        }?.instance.also {
+            println("find in DefaultInjectedSingletonContainer2: $it")
+        }
     }
 
     fun injectableFields(

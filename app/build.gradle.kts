@@ -2,6 +2,8 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("kotlin-kapt")
+//    id("com.google.devtools.ksp") version "1.9.0-1.0.13" // KSP 버전 1.9.0-1.0.13 사용
+//    kotlin("jvm")
 }
 
 android {
@@ -70,6 +72,9 @@ dependencies {
     // Reflection
     implementation("org.jetbrains.kotlin:kotlin-reflect:1.9.23")
 
+    // classGraph
+    implementation("io.github.classgraph:classgraph:4.8.158")
+
     implementation("org.reflections:reflections:0.10.2")
     // SLF4J
     implementation("org.slf4j:slf4j-simple:1.7.32")
@@ -88,4 +93,14 @@ dependencies {
     testImplementation("org.robolectric:robolectric:4.13")
 
     implementation(project(":sh1mj1"))
+
+    // ksp
+    implementation("org.jetbrains.kotlin:kotlin-stdlib:1.8.10") // Kotlin 표준 라이브러리
+
+    implementation("com.google.devtools.ksp:symbol-processing-api:1.6.21-1.0.5")
+
+//    ksp("com.google.devtools.ksp:symbol-processing-api:1.9.0-1.0.13") // KSP API 의존성
+//    ksp("com.google.devtools.ksp:symbol-processing:1.9.0-1.0.13") // KSP 의존성
+//    ksp("com.google.devtools.ksp:symbol-processing-api:1.9.0-1.0.13") // KSP API 의존성
+//    ksp("com.google.devtools.ksp:symbol-processing-compiler:1.9.0-1.0.13") // KSP 컴파일러 의존성
 }

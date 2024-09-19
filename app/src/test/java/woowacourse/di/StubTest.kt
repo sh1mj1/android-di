@@ -1,9 +1,7 @@
 package woowacourse.di
 
-import androidx.appcompat.app.AppCompatActivity
 import com.example.sh1mj1.DefaultInjectedSingletonContainer2
 import com.example.sh1mj1.DiModule
-import com.example.sh1mj1.Inject2
 import com.example.sh1mj1.Provide
 import com.example.sh1mj1.Qualifier2
 import io.kotest.matchers.types.shouldBeInstanceOf
@@ -58,15 +56,15 @@ class StubRepoModule {
     fun roomRepo(stubDao: StubDao): StubRepo = RoomRepo(stubDao)
 }
 
-class StubActivity : AppCompatActivity() {
-    @Inject2
-    @InMemoryStub
-    lateinit var inMemoryRepo: StubRepo
-
-    @Inject2
-    @RoomStub
-    lateinit var roomRepo: StubRepo
-}
+// class StubActivity : AppCompatActivity() {
+//    @Inject2
+//    @InMemoryStub
+//    lateinit var inMemoryRepo: StubRepo
+//
+//    @Inject2
+//    @RoomStub
+//    lateinit var roomRepo: StubRepo
+// }
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Sh1mj1Application::class)

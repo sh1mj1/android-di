@@ -1,9 +1,9 @@
 package woowacourse.shopping
 
 import android.app.Application
-import com.example.sh1mj1.AppContainer
-import com.example.sh1mj1.Qualifier
-import com.example.sh1mj1.singletonComponent
+import com.example.sh1mj1.annotation.Qualifier
+import com.example.sh1mj1.component.singletonComponent
+import com.example.sh1mj1.container.AppContainer
 import woowacourse.shopping.data.CartProductDao
 import woowacourse.shopping.data.CartRepository
 import woowacourse.shopping.data.DefaultCartRepository
